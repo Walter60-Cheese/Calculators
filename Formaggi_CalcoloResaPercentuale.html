@@ -1,0 +1,146 @@
+<html>
+<! ---------------------- TESTA -------------------- -->
+<head>
+
+<title>Calcolo resa percentuale formaggio</title>
+
+<style type="text/css">
+div.titolo { text-align: center }
+div.corpo { text-align: justify; font-size: 14pt; margin: 2em }
+div.ritorno { text-align: right; font-size: 14pt; margin-right: 2em }
+h1 { font-style: italic; color: #3f81ba; background-color: #b1cfee; }
+h2 { font-style: italic; color: #ffffff; background-color: #3f81ba; }
+th { text-align: right; font-size:22pt; } 
+td { font-size:22pt; }
+input { font-size:28pt; background-color: rgb(255, 255, 204); text-align: center; }
+input.risultato { background-color: rgb(250, 233, 20); font-weight: bold; }
+input.pulsantecalcola { background-color: rgb(153, 255, 153); }
+input.pulsanteazzera { background-color: rgb(241, 55, 29); }
+span.piccolo { font-size:20pt; }
+</style>
+
+</head>
+
+<! ---------------------- CORPO -------------------- -->
+<body>
+
+<div class="titolo"><h1>Calcolo resa percentuale formaggio</h1></div>
+
+<div class="ritorno"><a href="https://alfaudalancusina.wordpress.com/formaggi/">
+						<img src="https://alfaudalancusina.wordpress.com/wp-content/uploads/2026/12/icona_formaggio.png" alt="Home Formaggi" width="100" height="100"></a><a href="https://walter60-cheese.github.io/Calculators/"><img src="https://alfaudalancusina.wordpress.com/wp-content/uploads/2026/12/icona_calcolatrice.png" alt="Home calcolatori" width="100" height="100" style="margin:0px 0px 0px 50px">
+					</a>
+</div>
+
+<div class="corpo">
+<p>
+La resa di un formaggio rappresenta la quantita' di formaggio prodotta per litro di latte utilizzato.
+</p>
+<p>
+Ad esempio, se si fa un formaggio utilizzando 10 litri di latte ed il peso della forma risulta essere di 1500 grammi, la resa sara' stata del 15%.
+</p>
+<p>
+La formula per il calcolo e': (Peso in grammi) / (Litri di latte), e poi ancora / 10.
+</p>
+</div>
+
+<div class="titolo"><a name="calcolatore"><h2>Calcolatore</h2></a></div>
+
+<div class="corpo">
+<p>
+Inserire il peso della forma di formaggio in grammi e la quantita' di latte in litri. <strong>Nota:</strong> per i numeri decimali utilizzare il punto (".").
+</p>
+</div>
+
+<form action="" name="calcolo">
+
+<table style="margin:auto;" border="0">
+  <tbody>
+    <tr>
+      <th>Peso forma:</th>
+      <td><input name="pesoforma" size="5" /><span class="piccolo"> grammi</span></td>
+    </tr>
+    <tr>
+      <th>Litri latte:</th>
+      <td><input name="litrilatte" size="5" value="12" /><span class="piccolo"> litri</span></td>
+    </tr>
+    <tr>
+      <th>&nbsp;</th>
+      <td><input class="pulsantecalcola" name="bottone" onclick="calcolar()" type="button" value="Calcola" /> <input class="pulsanteazzera" name="azzera" type="reset" value="Azzera" /></td>
+    </tr>
+    <tr>
+      <th>&nbsp;</th>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <th>Resa percentuale: </th>
+      <td ><input class="risultato" name="resapercentuale" readonly="readonly" size="10" /></td>
+      <th>&nbsp;</th>
+    </tr>
+  </tbody>
+</table>
+
+</form>
+
+<hr />
+
+<script type="text/javascript">
+
+
+// controllo che siano stati digitati solo numeri
+
+function ChkIfNum(param)
+{
+  var numstr = "0123456789.";
+  var i, car;
+  for (i = 0; i < param.length; ++i)
+  {
+    car = param.charAt(i);
+    if (numstr.indexOf(car) == -1)
+      return(false);
+  }
+  return(true);
+}
+
+function calcolar() 
+{
+  // se digito la virgola decimale, viene sostituita con il punto, altrimenti non fa il calcolo
+
+  if (document.calcolo.pesoforma.value.indexOf(',') > -1) {
+    document.calcolo.pesoforma.value = document.calcolo.pesoforma.value.replace(',','.');
+  }
+  var peso = document.calcolo.pesoforma.value;
+
+  if (document.calcolo.litrilatte.value.indexOf(',') > -1) {
+    document.calcolo.litrilatte.value = document.calcolo.litrilatte.value.replace(',','.');
+  }
+  var litri = document.calcolo.litrilatte.value;
+
+  if (ChkIfNum(peso) == false || peso == "")
+  {
+    alert("Dati non validi nel campo 'Peso forma'!");
+    document.calcolo.pesoforma.value = "";
+    document.calcolo.resapercentuale.value = "";
+    return(true);
+  }
+
+  if (ChkIfNum(litri) == false || litri == "")
+  {
+    alert("Dati non validi nel campo 'Litri latte'!");
+    document.calcolo.litrilatte.value = "12";
+    document.calcolo.resapercentuale.value = "";
+    return(true);
+  }
+
+  var peso = parseInt(document.calcolo.pesoforma.value);
+  var litri = parseFloat(document.calcolo.litrilatte.value);
+  var fitt = parseFloat((peso / litri) / 10);
+  var fittDecimal = fitt.toFixed(1);
+
+  document.calcolo.resapercentuale.value = fittDecimal + " %";
+
+}
+</script>
+
+</body>
+
+</html>
