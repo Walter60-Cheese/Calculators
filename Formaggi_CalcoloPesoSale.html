@@ -1,0 +1,160 @@
+<html>
+<! ---------------------- TESTA -------------------- -->
+<head>
+
+<title>Calcolo peso sale per formaggio</title>
+
+<style type="text/css">
+div.titolo { text-align: center }
+div.corpo { text-align: justify; font-size: 14pt; margin: 2em }
+div.ritorno { text-align: right; font-size: 14pt; margin-right: 2em }
+h1 { font-style: italic; color: #3f81ba; background-color: #b1cfee; }
+h2 { font-style: italic; color: #ffffff; background-color: #3f81ba; }
+th { text-align: right; font-size:22pt; } 
+td { font-size:22pt; }
+input { font-size:28pt; background-color: rgb(255, 255, 204); text-align: center; }
+input.risultato { background-color: rgb(250, 233, 20); font-weight: bold; }
+input.pulsantecalcola { background-color: rgb(153, 255, 153); }
+input.pulsanteazzera { background-color: rgb(241, 55, 29); }
+span.piccolo { font-size:20pt; }
+</style>
+
+</head>
+
+<! ---------------------- CORPO -------------------- -->
+<body>
+
+<div class="titolo"><h1>Calcolo peso sale per formaggio</h1></div>
+
+<div class="ritorno"><a href="https://alfaudalancusina.wordpress.com/formaggi/">
+						<img src="https://alfaudalancusina.wordpress.com/wp-content/uploads/2026/12/icona_formaggio.png" alt="Home Formaggi" width="100" height="100"></a><a href="https://walter60-cheese.github.io/Calculators/"><img src="https://alfaudalancusina.wordpress.com/wp-content/uploads/2026/12/icona_calcolatrice.png" alt="Home calcolatori" width="100" height="100" style="margin:0px 0px 0px 50px">
+					</a>
+</div>
+
+<div class="corpo">
+<p>
+Quando si deve salare un formaggio si calcola la quantita' di sale in funzione del peso della forma in quanto in genere viene indicato un valore percentuale.
+</p>
+<p>
+Ad esempio, se la forma di formaggio da salare pesa 1000 grammi ed e' necessario utilizzare il 2,5% di sale, bisognera' metterne 25 grammi.
+</p>
+<p>
+La formula per il calcolo e': (Peso in grammi) * (Percentuale di sale) e poi / 100.
+</p>
+</div>
+
+<div class="titolo"><a name="calcolatore"><h2>Calcolatore</h2></a></div>
+
+<div class="corpo">
+<p>
+Inserire il peso della forma e la percentuale di sale da utilizzare. <strong>Nota:</strong> per i numeri decimali utilizzare il punto (".").
+</p>
+</div>
+
+<form action="" name="calcolo">
+
+<table style="margin:auto;" border="0">
+  <tbody>
+    <tr>
+      <th>Peso della forma:</th>
+      <td><input name="pesoforma" size="5" /><span class="piccolo"> grammi</span></td>
+    </tr>
+    <tr>
+      <th>Percentuale sale:</th>
+      <td><input name="percsale" size="5" /><span class="piccolo"> %</span></td>
+    </tr>
+    <tr>
+      <th>&nbsp;</th>
+      <td><input class="pulsantecalcola" name="bottone" onclick="calcolar()" type="button" value="Calcola" /> <input class="pulsanteazzera" name="azzera" type="reset" value="Azzera" /></td>
+    </tr>
+    <tr>
+      <th>&nbsp;</th>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <th>Grammi sale: </th>
+      <td ><input class="risultato" name="grammisale" readonly="readonly" size="10" /></td>
+      <th>&nbsp;</th>
+    </tr>
+    <tr>
+      <th>Piatto + scalzo: </th>
+      <td ><input class="risultato" name="grammisalePrimaFase" readonly="readonly" size="10" /></td>
+      <th>&nbsp;</th>
+    </tr>
+    <tr>
+      <th>Secondo piatto: </th>
+      <td ><input class="risultato" name="grammisaleSecondaFase" readonly="readonly" size="10" /></td>
+      <th>&nbsp;</th>
+    </tr>
+  </tbody>
+</table>
+
+</form>
+
+<hr />
+
+<script type="text/javascript">
+
+function ChkIfNum(param)
+{
+  var numstr = "0123456789.";
+  var i, car;
+  for (i = 0; i < param.length; ++i)
+  {
+    car = param.charAt(i);
+    if (numstr.indexOf(car) == -1)
+      return(false);
+  }
+  return(true);
+}
+
+function calcolar() 
+{
+
+  // se digito la virgola decimale, viene sostituita con il punto, altrimenti non fa il calcolo
+
+  if (document.calcolo.pesoforma.value.indexOf(',') > -1) {
+    document.calcolo.pesoforma.value = document.calcolo.pesoforma.value.replace(',','.');
+  }
+  var peso = document.calcolo.pesoforma.value;
+
+  if (document.calcolo.percsale.value.indexOf(',') > -1) {
+    document.calcolo.percsale.value = document.calcolo.percsale.value.replace(',','.');
+  }
+  var percentuale = document.calcolo.percsale.value;
+
+  // controllo che siano stati digitati solo numeri
+
+  if (ChkIfNum(peso) == false || peso == "")
+  {
+    alert("Dati non validi nel campo 'Peso della forma'!");
+    document.calcolo.pesoforma.value = "";
+    document.calcolo.grammisale.value = "";
+    return(true);
+  }
+
+  if (ChkIfNum(percentuale) == false || percentuale == "")
+  {
+    alert("Dati non validi nel campo 'Percentuale sale'!");
+    document.calcolo.percsale.value = "";
+    document.calcolo.grammisale.value = "";
+    document.calcolo.grammisalePrimaFase.value = "";
+    document.calcolo.grammisaleSecondaFase.value = "";
+    return(true);
+  }
+
+  // calcoli finali
+  var peso = parseFloat(document.calcolo.pesoforma.value);
+  var percentuale = parseFloat(document.calcolo.percsale.value);
+  var fitt = parseFloat(peso * percentuale / 100).toFixed(1);
+
+  document.calcolo.grammisale.value = fitt + " grammi";
+  document.calcolo.grammisalePrimaFase.value = (fitt /3 * 2).toFixed(1) + " g (2/3)";
+  document.calcolo.grammisaleSecondaFase.value = (fitt /3).toFixed(1) + " g (1/3)";
+}
+
+</script>
+
+</body>
+
+</html>
