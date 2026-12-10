@@ -1,0 +1,236 @@
+<html>
+<! ---------------------- TESTA -------------------- -->
+<head>
+
+<title>Calcolo gradazione alcolica</title>
+
+<style type="text/css">
+div.titolo { text-align: center }
+div.ritorno { text-align: right; font-size: 14pt; margin-right: 2em }
+div.corpo { text-align: justify; font-size: 14pt; margin: 2em }
+h1 { font-style: italic; color: #ffffff; background-color: #3f81ba; }
+h2 { font-style: italic; color: #ffffff; background-color: #3f81ba; }
+th { text-align: right; font-size:22pt; } 
+td { font-size:22pt; }
+input { font-size:28pt; background-color: rgb(255, 255, 204); text-align: center; }
+input.risultato { background-color: rgb(220, 220, 220); font-weight: bold; }
+input.pulsantecalcola { background-color: rgb(153, 255, 153); }
+input.pulsanteazzera { background-color: rgb(241, 55, 29); }
+span.piccolo { font-size:20pt; }
+</style>
+
+</head>
+
+<! ---------------------- CORPO -------------------- -->
+<body>
+
+<div class="titolo"><h1>Calcolo gradazione alcolica</h1></div>
+
+<div class="ritorno"><a href="https://alfaudalancusina.wordpress.com/bevande/">
+						<img src="https://alfaudalancusina.wordpress.com/wp-content/uploads/2026/12/icona_liquore-1.png" alt="Home Liquori" width="100" height="100"></a><a href="https://walter60-cheese.github.io/Calculators/"><img src="https://alfaudalancusina.wordpress.com/wp-content/uploads/2026/12/icona_calcolatrice.png" alt="Home calcolatori" width="100" height="100" style="margin:0px 0px 0px 50px">
+					</a>
+</div>
+
+<div class="corpo">
+<p>
+La gradazione alcolica rappresenta la percentuale in volume di alcool presente nel liquore e si puo' calcolare considerando la quantita' di alcool, di acqua e di zucchero utilizzate.
+</p>
+<p>
+Per prima cosa bisogna calcolare la quantita' effettiva di alcool puro, in quanto non si utilizza mai alcool puro a 100 gradi, in genere si usa a 90 o 95, infatti se si utilizza un litro di alcool a 90 gradi e' come se si fossero utilizzati 900 ml di alcool puro, ed eventualmente anche per il vino, se utilizzato.
+</p>
+<p>
+Successivamente si calcola il volume totale sommando le quantita' dei liquidi e dello zucchero.
+</p>
+<p>
+Infine si calcola la gradazione alcolica come percentuale di alcool puro presente nel volume totale.
+</p>
+</div>
+
+<div class="titolo"><a name="calcolatore"><h2>Calcolatore</h2></a></div>
+
+<div class="corpo">
+<p>
+Inserire le quantita' dei liquidi in millilitri (1000 ml = 1 litro) e la quantita' dello zucchero in grammi (1000 grammi = 1 chilogrammo).
+</p>
+<p>La voce "Peso alcool" calcola il peso dell'acool etilico indicato alla riga precedente "Qta alcool", e' espresso in millilitri ed e' calcolato sul peso specifico di 0,79. Il calcolo non e' valido per altre tipologie (ad esempio la grappa ha un peso specifico di 1,04).</p>
+<p>
+I dati del vino sono facoltativi, servono per quelle ricette che utilizzano due tipi di liquori, ad esempio grappa e vino.
+</p>
+<strong>Nota:</strong> per i numeri decimali utilizzare il punto (".").
+<p>
+</p>
+</div>
+
+<form action="" name="calcolo">
+
+<table style="margin:auto;" border="0">
+  <tbody>
+    <tr>
+      <th>Qta alcool:</th>
+      <td><input name="alcool" size="5" /><span class="piccolo"> ml</span></td>
+    </tr>
+    <tr>
+      <th>Gradi alcool:</th>
+      <td><input name="gradialcool" size="5" value="90" /><span class="piccolo"> gradi</span></td>
+    </tr>
+    <tr>
+      <th>Peso alcool:</th>
+      <td><input class="risultato" name="pesoalcool" readonly="readonly" size="5" /><span class="piccolo"> grammi</span></td>
+    </tr>
+    <tr>
+      <th>Qta vino:</th>
+      <td><input name="vino" size="5" value="0" /><span class="piccolo"> ml</span></td>
+    </tr>
+    <tr>
+      <th>Gradi vino:</th>
+      <td><input name="gradivino" size="5" value="0" /><span class="piccolo"> gradi</span></td>
+    </tr>
+    <tr>
+      <th>Qta acqua:</th>
+      <td><input name="acqua" size="5" /><span class="piccolo"> ml</span></td>
+    </tr>
+    <tr>
+      <th>Qta zucchero:</th>
+      <td><input name="zucchero" size="5" /><span class="piccolo"> grammi</span></td>
+    </tr>
+    <tr>
+      <th>&nbsp;</th>
+      <td><input class="pulsantecalcola" name="bottone" onclick="calcolar()" type="button" value="Calcola" /> <input class="pulsanteazzera" name="azzera" type="reset" value="Azzera" /></td>
+    </tr>
+    <tr>
+      <th>&nbsp;</th>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <th>Gradazione: </th>
+      <td ><input class="risultato" name="gradi" readonly="readonly" size="10" /></td>
+      <th>&nbsp;</th>
+    </tr>
+  </tbody>
+</table>
+
+</form>
+
+<hr />
+
+<script type="text/javascript">
+
+
+// controllo che siano stati digitati solo numeri
+
+function ChkIfNum(param) 
+{
+  var numstr = "0123456789.";
+  var i, car;
+  for (i = 0; i < param.length; ++i)
+  {
+    car = param.charAt(i);
+    if (numstr.indexOf(car) == -1)
+      return(false);
+  }
+  return(true);
+}
+
+function calcolar() 
+{
+  var alc = document.calcolo.alcool.value;
+  var gra = document.calcolo.gradialcool.value;
+  var vin = document.calcolo.vino.value;
+
+  // se digito la virgola decimale, viene sostituita con il punto, altrimenti non fa il calcolo
+  if (document.calcolo.gradivino.value.indexOf(',') > -1) {
+    document.calcolo.gradivino.value = document.calcolo.gradivino.value.replace(',','.');
+  }
+  var grv = document.calcolo.gradivino.value;
+  var acq = document.calcolo.acqua.value;
+  var zuc = document.calcolo.zucchero.value;
+
+  if (ChkIfNum(alc) == false || alc == "")
+  {
+    alert("Dati non validi nel campo 'Qta alcool'!");
+    document.calcolo.alcool.value ="";
+    document.calcolo.gradi.value = "";
+    return(true);
+  }
+
+  if (ChkIfNum(gra) == false || gra == "")
+  {
+    alert("Dati non validi nel campo 'Gradi alcool'!");
+    document.calcolo.gradialcool.value ="90";
+    document.calcolo.gradi.value = "";
+    return(true);
+  }
+
+  if (parseFloat(gra) > 100 || gra == "")
+  {
+    alert("Il campo 'Gradi alcool' non puo' essere maggiore di 100");
+    document.calcolo.gradialcool.value ="90";
+    document.calcolo.gradi.value = "";
+    return(true);
+  }
+
+  if (ChkIfNum(vin) == false || vin == "")
+  {
+    alert("Dati non validi nel campo 'Qta vino'!");
+    document.calcolo.vino.value ="0";
+    document.calcolo.gradi.value = "";
+    return(true);
+  }
+
+  if (ChkIfNum(grv) == false || grv == "")
+  {
+    alert("Dati non validi nel campo 'Gradi vino'!");
+    document.calcolo.gradivino.value ="0";
+    document.calcolo.gradi.value = "";
+    return(true);
+  }
+
+
+  if (parseFloat(grv) > 100 || grv == "")
+  {
+    alert("Il campo 'Gradi vino' non puo' essere maggiore di 100");
+    document.calcolo.gradialcool.value ="90";
+    document.calcolo.gradi.value = ""; 
+    return(true);
+  }	
+  if (ChkIfNum(acq) == false || acq == "")
+  {
+    alert("Dati non validi nel campo 'Qta acqua'!");
+    document.calcolo.acqua.value ="";
+    document.calcolo.gradi.value = "";
+    return(true);
+  }
+
+  if (ChkIfNum(zuc) == false || zuc == "")
+  {
+    alert("Dati non validi nel campo 'Qta zucchero'!");
+    document.calcolo.zucchero.value ="";
+    document.calcolo.gradi.value = "";
+    return(true);
+  }
+
+var alc = parseInt(document.calcolo.alcool.value);
+var gra = parseFloat(document.calcolo.gradialcool.value);
+var vin = parseInt(document.calcolo.vino.value);
+var grv = parseFloat(document.calcolo.gradivino.value);
+var acq = parseInt(document.calcolo.acqua.value);
+var zuc = parseInt(document.calcolo.zucchero.value / 1.59);
+var liq = parseFloat(alc + vin + acq + zuc)
+  if (liq == 0)
+  {
+    var liq = 1
+  }
+var fitt = parseFloat(((alc * gra) + (vin * grv)) / (liq));
+var fittDecimal = fitt.toFixed(1);
+var palc = parseInt(alc * 0.79);
+
+document.calcolo.gradi.value = fittDecimal + " gradi";
+document.calcolo.pesoalcool.value = palc;
+
+}
+
+</script>
+
+</body>
+
+</html>
